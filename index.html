@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نادي كلية الهندسة - نظام الكاشير</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <h1>نادي كلية الهندسة</h1>
+                </div>
+                <p class="subtitle">نظام إدارة المبيعات الذكي</p>
+            </div>
+            <div class="dev-credit">
+                <i class="fas fa-code"></i>
+                <span>مصمم البرنامج: أحمد سعد</span>
+            </div>
+        </header>
+
+        <!-- قسم الأسعار -->
+        <section class="card" id="prices-section">
+            <div class="card-header">
+                <h2><i class="fas fa-tags"></i> الأسعار الأساسية</h2>
+                <div class="card-actions">
+                    <span class="total-badge" id="prices-total-badge">0 دينار</span>
+                </div>
+            </div>
+            <div class="prices-grid" id="prices-grid">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- قسم الأوزان والكميات -->
+        <section class="card" id="weights-section">
+            <div class="card-header">
+                <h2><i class="fas fa-weight-hanging"></i> الأوزان والكميات</h2>
+                <div class="card-actions">
+                    <span class="total-badge" id="weights-total-badge">0 دينار</span>
+                </div>
+            </div>
+            <div class="weights-grid" id="weights-grid">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- لوحة الإجماليات -->
+        <section class="card totals-panel">
+            <div class="card-header">
+                <h2><i class="fas fa-calculator"></i> الإجماليات</h2>
+            </div>
+            <div class="totals-container">
+                <div class="total-item">
+                    <div class="total-label">
+                        <i class="fas fa-tag"></i>
+                        <span>إجمالي الأسعار</span>
+                    </div>
+                    <div class="total-value" id="total-prices">0 دينار</div>
+                </div>
+                <div class="total-item">
+                    <div class="total-label">
+                        <i class="fas fa-weight"></i>
+                        <span>إجمالي الأوزان</span>
+                    </div>
+                    <div class="total-value" id="total-weights">0 دينار</div>
+                </div>
+                <div class="total-item grand-total">
+                    <div class="total-label">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>الإجمالي النهائي</span>
+                    </div>
+                    <div class="total-value" id="grand-total">0 دينار</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- أزرار التحكم -->
+        <section class="controls-panel">
+            <button class="btn btn-primary" id="print-btn">
+                <i class="fas fa-print"></i> طباعة التقرير
+            </button>
+            <button class="btn btn-secondary" id="history-btn">
+                <i class="fas fa-history"></i> سجل المبيعات
+            </button>
+            <button class="btn btn-danger" id="reset-btn">
+                <i class="fas fa-redo"></i> تفريغ الكل
+            </button>
+        </section>
+
+        <!-- الإيصال -->
+        <div class="receipt-modal" id="receipt-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-receipt"></i> تقرير المبيعات</h3>
+                    <button class="close-modal" id="close-receipt">&times;</button>
+                </div>
+                <div class="receipt-content" id="receipt-content">
+                    <!-- سيتم ملؤها ديناميكياً -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="print-receipt-btn">
+                        <i class="fas fa-print"></i> طباعة الإيصال
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- سجل المبيعات -->
+        <div class="history-modal" id="history-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-history"></i> سجل المبيعات السابقة</h3>
+                    <button class="close-modal" id="close-history">&times;</button>
+                </div>
+                <div class="history-content">
+                    <div class="history-filters">
+                        <input type="date" id="history-date-filter" class="filter-input">
+                        <button class="btn btn-small" id="clear-filter">
+                            <i class="fas fa-times"></i> مسح التصفية
+                        </button>
+                    </div>
+                    <div class="history-list" id="history-list">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="clear-history-btn">
+                        <i class="fas fa-trash"></i> مسح السجل
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- إشعارات -->
+        <div class="notification" id="notification">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
